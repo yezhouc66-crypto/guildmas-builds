@@ -154,6 +154,19 @@
   .surname-grid .card{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#1a1510,#120e0a); padding:20px 20px 14px}
   .surname-grid h3{margin:0 0 8px; font-size:17px; font-weight:900; letter-spacing:.1em}
   .surname-grid p{margin:0; color:var(--paper-dim); font-size:14px}
+
+  /* ------- artifacts (真实器物) ------- */
+  .scrollrow.art-row{scroll-padding-left:2px}
+  .art-card{flex:0 0 300px; scroll-snap-align:start; border:1px solid var(--line); border-radius:14px;
+    background:linear-gradient(180deg,#1a1510,#120e0a); overflow:hidden; transition:transform .25s, border-color .25s}
+  .art-card:hover{transform:translateY(-3px); border-color:var(--bronze)}
+  .art-card .ph{height:190px; overflow:hidden; background:#0a0806}
+  .art-card .ph img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.02) contrast(1.03)}
+  .art-card .tx{padding:14px 18px 16px}
+  .art-card .nm{font-size:16.5px; font-weight:900; letter-spacing:.1em}
+  .art-card .yr{color:var(--bronze); font-size:11.5px; letter-spacing:.06em; margin-top:2px}
+  .art-card .note{color:var(--paper-dim); font-size:13px; line-height:1.65; margin:7px 0 0}
+  .art-card .src{color:#7d6f55; font-size:11px; margin-top:8px; letter-spacing:.04em}
   /* ------- finale ------- */
   .finale{text-align:center; padding:76px 0 26px}
   .finale .big{font-size:clamp(34px,6vw,54px); font-weight:900; letter-spacing:.3em; text-indent:.3em}
@@ -255,6 +268,43 @@
         <div class="timeline" id="timeline" aria-hidden="true"></div>
         <div class="drag-hint">拖 动 滑 杆 · 从 刻 痕 走 向 狂 草</div>
       </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sec-title"><span class="cn">真迹长卷</span><span class="en">Artifacts · From The Archive</span></h2>
+    <p class="lede">前面几站的字形是描摹的；这一横排是<b>真实的器物与墨迹的照片</b>——甲骨上的刻痕、大克鼎的铭文、神龙本《兰亭序》的开篇、怀素的狂草。最小的一张都来自公益影像库（Wikimedia Commons）的公版扫描，点开图片能看到原图出处。</p>
+    <div class="scrollrow art-row">
+      <article class="art-card">
+        <div class="ph"><img src="assets/oracle.jpg" alt="商代甲骨文拓片：先周至西周早期卜甲" loading="lazy"></div>
+        <div class="tx"><div class="nm">甲骨</div><div class="yr">商晚期 · 先周至西周早期卜辞</div>
+        <p class="note">一片刻满字的卜甲——「周」字此刻还只是一个部落的名字，刻在帝王占卜的牛骨上，针脚就是竖线本身。</p>
+        <div class="src">来源：Wikimedia Commons，费城艺术博物馆藏（CC0）</div></div>
+      </article>
+      <article class="art-card">
+        <div class="ph"><img src="assets/dake.jpg" alt="大克鼎全形，西周晚期青铜鼎" loading="lazy"></div>
+        <div class="tx"><div class="nm">大克鼎</div><div class="yr">西周晚期 · 约前 9 世纪</div>
+        <p class="note">上海博物馆镇馆之宝。鼎是礼器，铭文是诏书——「周」字在这里已经是王朝的名字，铸进了青铜。</p>
+        <div class="src">来源：Wikimedia Commons（CC BY-SA，各图页署名）</div></div>
+      </article>
+      <article class="art-card">
+        <div class="ph"><img src="assets/dake_inscription.jpg" alt="大克鼎内壁铭文拓片" loading="lazy"></div>
+        <div class="tx"><div class="nm">鼎内铭文</div><div class="yr">二十三行 290 字</div>
+        <p class="note">大克鼎内壁的铭文拓片——当年周王赏赐近臣克的册命书，字字是金文的标准模样。</p>
+        <div class="src">来源：Wikimedia Commons（公有领域）</div></div>
+      </article>
+      <article class="art-card">
+        <div class="ph"><img src="assets/lanting.jpg" alt="神龙本兰亭序开篇（高清截取）" loading="lazy"></div>
+        <div class="tx"><div class="nm">兰亭序（神龙本）</div><div class="yr">王羲之 · 唐神龙年间摹本</div>
+        <p class="note">天下第一行书的原件在唐太宗的昭陵里；这卷是神龙本的双钩摹本，行书的呼吸就从这一行开始。</p>
+        <div class="src">来源：Wikimedia Commons（公有领域，高清横卷）</div></div>
+      </article>
+      <article class="art-card">
+        <div class="ph"><img src="assets/huaisu.jpg" alt="怀素自叙帖狂草截取" loading="lazy"></div>
+        <div class="tx"><div class="nm">怀素自叙帖</div><div class="yr">唐 · 怀素狂草</div>
+        <p class="note">连绵飞白、笔断意连——草书的巅峰状态。字还在，规矩已经让位于气脉。</p>
+        <div class="src">来源：Wikimedia Commons（公有领域横卷）</div></div>
+      </article>
     </div>
   </section>
 
