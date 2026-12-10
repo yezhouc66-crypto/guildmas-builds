@@ -3,147 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>周 · 字的演化 — 从甲骨到草书</title>
-<meta name="description" content="「周」字的三千年变形之旅：甲骨文、金文、小篆、隶书、楷书、行书、草书。">
+<title>周 · 一字三千年 — 从甲骨到狂草</title>
+<meta name="description" content="「周」字的三千年变形：甲骨文、金文、小篆、隶书、楷书、行书、草书——看一个字如何活过三千年。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6efe0; --paper2:#efe3c9; --ink:#211a12; --ink-soft:#5b4f3d;
-    --line:#d8c9a8; --vermilion:#b23a2e; --bronze:#4f3b26;
-    --serif:"Noto Serif SC", "Songti SC", "STSong", serif;
+    --bg:#0c0a08; --bg2:#14100c; --paper:#efe6d0; --paper-dim:#b8a888;
+    --vermilion:#e0523d; --bronze:#c9a86a; --line:rgba(216,201,168,.22);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --glow:#2a2118;
   }
+  body[data-era="0"]{--glow:#33261a}
+  body[data-era="1"]{--glow:#1e2b23}
+  body[data-era="2"]{--glow:#1c2416}
+  body[data-era="3"]{--glow:#241a10}
+  body[data-era="4"]{--glow:#1a1512}
+  body[data-era="5"]{--glow:#191420}
+  body[data-era="6"]{--glow:#150f16}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0; background:
-    radial-gradient(1200px 700px at 50% -10%, #fdf8ec 0%, var(--paper) 55%),
-    var(--paper);
-    color:var(--ink); font-family:var(--serif); line-height:1.75; overflow-x:hidden}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  body{margin:0; background:var(--bg); color:var(--paper); font-family:var(--serif); line-height:1.75; overflow-x:hidden}
+  #dust{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+  .bg-glow{position:fixed; inset:0; z-index:0; pointer-events:none; transition:background 1.2s ease;
+    background:radial-gradient(900px 620px at 50% 38%, var(--glow) 0%, transparent 68%)}
+  body::after{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(closest-side at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)}
+  .wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 20px}
   /* ------- hero ------- */
-  header.hero{padding:84px 0 30px; text-align:center}
-  .hero-mark{position:relative; display:inline-block}
-  .hero-glyph-ink{width:min(230px,54vw); height:auto; overflow:visible; display:block}
-  .seal{position:absolute; right:-34px; top:6px; width:64px; height:64px; border-radius:9px;
+  header.hero{padding:92px 0 26px; text-align:center}
+  .hero-mark{position:relative; display:inline-block; width:min(300px,62vw)}
+  .hero-glyph-ink{width:100%; height:auto; overflow:visible; display:block}
+  .hero-glyph-ink .ink-stroke{fill:var(--paper)}
+  .seal{position:absolute; right:-10px; top:2px; width:66px; height:66px; border-radius:9px;
     background:var(--vermilion); color:#fff5e8; display:grid; place-items:center;
-    font-family:"KaiTi","楷体",serif; font-size:40px; font-weight:700; transform:rotate(6deg);
-    box-shadow:inset 0 0 0 3px rgba(255,245,232,.35), 0 6px 18px rgba(120,40,30,.25)}
-  @media (max-width:560px){ .seal{right:-8px; width:50px; height:50px; font-size:32px} }
-  h1{font-size:clamp(28px,5vw,44px); font-weight:900; letter-spacing:.14em; margin:26px 0 8px}
-  .hero-sub{color:var(--ink-soft); font-size:clamp(15px,2.4vw,18px); letter-spacing:.06em; margin:0}
-  .hero-sub b{color:var(--vermilion); font-weight:600}
-  .scroll-hint{margin-top:44px; color:var(--ink-soft); font-size:13px; letter-spacing:.4em}
+    font-size:41px; font-weight:700; transform:rotate(6deg);
+    box-shadow:inset 0 0 0 3px rgba(255,245,232,.35), 0 8px 22px rgba(178,40,25,.4)}
+  @media (max-width:560px){ .seal{right:-4px; width:50px; height:50px; font-size:31px} }
+  h1{font-size:clamp(28px,5vw,46px); font-weight:900; letter-spacing:.16em; text-indent:.16em; margin:30px 0 10px}
+  .hero-sub{color:var(--paper-dim); font-size:clamp(15px,2.4vw,18px); letter-spacing:.1em; margin:0}
+  .hero-sub b{color:var(--bronze); font-weight:600}
+  .scroll-hint{margin-top:46px; color:var(--paper-dim); font-size:13px; letter-spacing:.5em}
   .scroll-hint span{display:inline-block; animation:bob 2.2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  /* ------- generic section ------- */
-  section{padding:56px 0 8px}
+  /* ------- generic ------- */
+  section{padding:60px 0 8px}
   .sec-title{display:flex; align-items:baseline; gap:14px; margin:0 0 18px}
-  .sec-title .cn{font-size:clamp(20px,3.4vw,27px); font-weight:900; letter-spacing:.2em}
-  .sec-title .en{color:var(--ink-soft); font-size:12px; letter-spacing:.34em; text-transform:uppercase}
+  .sec-title .cn{font-size:clamp(20px,3.4vw,27px); font-weight:900; letter-spacing:.22em}
+  .sec-title .en{color:var(--paper-dim); font-size:12px; letter-spacing:.34em; text-transform:uppercase}
   .sec-title::after{content:""; flex:1; height:1px; background:var(--line)}
-  .lede{font-size:clamp(15px,2.2vw,17.5px); color:#3a3126; max-width:46em}
-  .lede b{color:var(--ink); font-weight:600}
-  /* ------- scrubber ------- */
-  .stage{position:relative; margin-top:8px; border:1px solid var(--line); border-radius:18px;
-    background:linear-gradient(180deg,#fbf6e9, var(--paper2)); overflow:hidden}
-  .stage::before{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
-    background:
-      radial-gradient(closest-side at 50% 100%, rgba(79,59,38,.12), transparent 70%),
-      repeating-linear-gradient(0deg, transparent 0 31px, rgba(91,79,61,.05) 31px 32px)}
-  .stage-inner{position:relative; height:min(430px,62vw); display:grid; place-items:center}
-  .layer{position:absolute; inset:0; display:grid; place-items:center; opacity:0; will-change:opacity, transform}
-  .layer svg{width:min(300px,44vw); height:auto; overflow:visible}
-  .glyph-font{font-size:min(290px,44vw); line-height:1; color:var(--ink)}
-  .kai{font-family:"KaiTi","楷体","STKaiti",serif}
+  .lede{font-size:clamp(15px,2.2vw,17.5px); color:#d9cdb2; max-width:46em}
+  .lede b{color:var(--paper); font-weight:600}
+  /* ------- stage ------- */
+  .stage{position:relative; margin-top:8px; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(28,22,16,.85), rgba(16,13,10,.9))}
+  .side-text{position:absolute; top:50%; right:26px; transform:translateY(-52%);
+    writing-mode:vertical-rl; font-size:clamp(64px,13vw,150px); font-weight:900; line-height:1;
+    letter-spacing:.08em; color:transparent; -webkit-text-stroke:1.5px rgba(239,230,208,.16);
+    user-select:none; pointer-events:none; z-index:0; white-space:nowrap}
+  @media (max-width:640px){ .side-text{right:8px; font-size:64px} }
+  .stage-inner{position:relative; z-index:1; height:min(520px,72vw); display:grid; place-items:center}
+  .layer{position:absolute; inset:0; display:grid; place-items:center; opacity:0; will-change:opacity, transform, filter}
+  .layer svg{width:min(400px,58vw); height:auto; overflow:visible}
+  .layer .draw-path{fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .glyph-font{font-size:min(380px,58vw); line-height:1; color:var(--paper)}
   .xing{font-family:"Ma Shan Zheng","KaiTi",serif}
   .cao{font-family:"Liu Jian Mao Cao","Ma Shan Zheng",serif}
-  .caption{position:relative; padding:0 26px 22px; text-align:center; min-height:118px}
-  .cap-era{font-size:clamp(19px,3.2vw,25px); font-weight:900; letter-spacing:.12em}
-  .cap-era .years{color:var(--vermilion); font-size:.66em; font-weight:600; letter-spacing:.05em; margin-left:10px}
-  .cap-form{color:var(--ink); font-size:15.5px; margin:4px 0 2px}
-  .cap-fact{color:var(--ink-soft); font-size:14.5px; max-width:38em; margin:0 auto}
-  .controls{position:relative; padding:4px 26px 26px}
+  .ink-stroke{fill:#201812; stroke:none; opacity:0}
+  .layer .inkcraft .ink-stroke{opacity:1; fill:var(--paper)}
+  .layer .inkcraft{width:min(400px,58vw); height:auto}
+  .caption{position:relative; z-index:1; padding:2px 26px 8px; text-align:center; min-height:132px}
+  .cap-era{font-size:clamp(22px,3.6vw,30px); font-weight:900; letter-spacing:.14em}
+  .cap-era .years{color:var(--bronze); font-size:.62em; font-weight:600; letter-spacing:.06em; margin-left:12px}
+  .cap-form{color:var(--paper); font-size:16px; margin:6px 0 2px}
+  .cap-fact{color:var(--paper-dim); font-size:14.5px; max-width:40em; margin:0 auto}
+  .controls{position:relative; z-index:1; padding:10px 26px 20px}
   .range-row{display:flex; align-items:center; gap:14px}
   input[type=range]{flex:1; -webkit-appearance:none; appearance:none; height:3px; border-radius:3px;
-    background:linear-gradient(90deg,var(--bronze),var(--ink) 55%,var(--ink-soft)); outline:none; cursor:pointer}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%;
-    background:var(--paper); border:3px solid var(--vermilion); box-shadow:0 2px 8px rgba(90,50,20,.35); cursor:grab}
-  input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:var(--paper); border:3px solid var(--vermilion); cursor:grab}
-  .play-btn{flex:none; width:48px; height:48px; border-radius:50%; border:2px solid var(--ink);
-    background:var(--ink); color:var(--paper); font-size:17px; cursor:pointer; display:grid; place-items:center}
+    background:linear-gradient(90deg,#8a6f4a,var(--bronze) 55%,var(--paper-dim)); outline:none; cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:28px; height:28px; border-radius:50%;
+    background:#14100c; border:3px solid var(--vermilion); box-shadow:0 0 0 4px rgba(224,82,61,.18), 0 2px 10px rgba(0,0,0,.5); cursor:grab}
+  input[type=range]::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:#14100c; border:3px solid var(--vermilion); cursor:grab}
+  .play-btn{flex:none; width:50px; height:50px; border-radius:50%; border:2px solid var(--paper);
+    background:transparent; color:var(--paper); font-size:17px; cursor:pointer; display:grid; place-items:center}
   .play-btn:hover{background:var(--vermilion); border-color:var(--vermilion)}
   .play-btn:focus-visible{outline:3px solid var(--vermilion); outline-offset:2px}
   .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
-  .chip{border:1px solid var(--line); background:transparent; color:var(--ink-soft);
-    font-family:var(--serif); font-size:14.5px; letter-spacing:.12em; padding:7px 16px 7px 20px;
+  .chip{border:1px solid var(--line); background:transparent; color:var(--paper-dim);
+    font-family:var(--serif); font-size:14.5px; letter-spacing:.14em; padding:7px 16px 7px 20px;
     border-radius:999px; cursor:pointer; transition:all .25s}
-  .chip:hover{border-color:var(--ink); color:var(--ink)}
+  .chip:hover{border-color:var(--paper); color:var(--paper)}
   .chip.on{background:var(--vermilion); border-color:var(--vermilion); color:#fff5e8}
-  .drag-hint{text-align:center; color:var(--ink-soft); font-size:13px; margin-top:12px; letter-spacing:.18em}
-  /* ------- era cards row ------- */
+  .timeline{position:relative; height:34px; margin:14px 26px 0; border-top:1px solid var(--line)}
+  .timeline .tick{position:absolute; top:-1px; width:1px; height:9px; background:var(--paper-dim)}
+  .timeline .tick span{position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    font-size:10.5px; color:var(--paper-dim); letter-spacing:.1em; white-space:nowrap}
+  .drag-hint{text-align:center; color:var(--paper-dim); font-size:13px; margin-top:10px; letter-spacing:.22em}
+  /* ------- era cards ------- */
   .scrollrow{display:flex; gap:16px; overflow-x:auto; padding:6px 2px 18px; scroll-snap-type:x mandatory}
   .scrollrow::-webkit-scrollbar{height:8px}
-  .scrollrow::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px}
+  .scrollrow::-webkit-scrollbar-thumb{background:rgba(216,201,168,.3); border-radius:8px}
   .era-card{flex:0 0 232px; scroll-snap-align:start; border:1px solid var(--line); border-radius:14px;
-    background:#fbf6e9; padding:20px 18px 16px; text-align:center; cursor:pointer; transition:transform .25s, border-color .25s}
+    background:linear-gradient(180deg,#1a1510,#120e0a); padding:20px 18px 16px; text-align:center; cursor:pointer; transition:transform .25s, border-color .25s}
   .era-card:hover{transform:translateY(-3px); border-color:var(--bronze)}
   .era-card .g{height:150px; display:grid; place-items:center}
   .era-card .g svg{width:128px; height:auto}
   .era-card .g .glyph-font{font-size:128px}
+  .era-card .inkcraft .ink-stroke{fill:var(--paper); opacity:1}
   .era-card .nm{font-size:18px; font-weight:900; letter-spacing:.16em; margin-top:6px}
-  .era-card .yr{color:var(--vermilion); font-size:12px; letter-spacing:.06em}
-  .era-card .note{color:var(--ink-soft); font-size:13px; line-height:1.65; margin:6px 0 0; text-align:left}
-  /* ------- stroke order ------- */
-  .stroke-panel{border:1px solid var(--line); border-radius:18px; background:#fbf6e9;
-    display:grid; grid-template-columns:300px 1fr; gap:8px; padding:28px; align-items:center}
+  .era-card .yr{color:var(--bronze); font-size:12px; letter-spacing:.06em}
+  .era-card .note{color:var(--paper-dim); font-size:13px; line-height:1.65; margin:6px 0 0; text-align:left}
+  /* ------- paper sheet (brush) ------- */
+  .stroke-panel{position:relative; border-radius:6px; padding:34px 30px;
+    background:linear-gradient(175deg,#f8f1de,#f1e6cb); color:#211a12;
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 60px rgba(150,120,70,.12);
+    display:grid; grid-template-columns:300px 1fr; gap:8px; align-items:center}
   @media (max-width:720px){ .stroke-panel{grid-template-columns:1fr; justify-items:center} }
   .stroke-svg{width:min(280px,64vw)}
-  .stroke-path{fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
+  .ink-stroke{fill:#201812; stroke:none; opacity:0}
+  .median-path{fill:none; stroke:var(--vermilion); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; opacity:0; stroke-dasharray:6 4}
+  .stroke-panel.writing .median-path{opacity:.6}
   .guide{fill:none; stroke:#cdbd97; stroke-width:1.4; stroke-dasharray:5 5}
   .badge{opacity:0; transition:opacity .3s}
   .badge circle{fill:var(--vermilion)}
   .badge text{fill:#fff5e8; font-size:9.5px; font-weight:700; font-family:var(--serif)}
-  .stroke-text h3{margin:0 0 10px; font-size:20px; font-weight:900; letter-spacing:.1em}
-  .stroke-text p{color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; max-width:34em}
-  .actions{display:flex; gap:12px; flex-wrap:wrap}
-  .btn{border:2px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--serif);
-    font-size:15px; font-weight:600; letter-spacing:.1em; padding:10px 26px; border-radius:999px; cursor:pointer}
-  .btn:hover{background:var(--vermilion); border-color:var(--vermilion)}
-  .btn.ghost{background:transparent; color:var(--ink)}
-  .btn.ghost:hover{background:var(--ink); color:var(--paper)}
-  .btn:focus-visible{outline:3px solid var(--vermilion); outline-offset:2px}
-  /* ------- surname ------- */
-  .surname-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-  @media (max-width:820px){ .surname-grid{grid-template-columns:1fr} }
-  .surname-grid .card{border:1px solid var(--line); border-radius:14px; background:#fbf6e9; padding:20px 20px 14px}
-  .surname-grid h3{margin:0 0 8px; font-size:17px; font-weight:900; letter-spacing:.1em}
-  .surname-grid p{margin:0; color:var(--ink-soft); font-size:14px}
-
-  /* ------- real ink strokes (hanzi-writer data) ------- */
-  .ink-stroke{fill:#201812; stroke:none; opacity:0; filter:none}
-  .median-path{fill:none; stroke:var(--vermilion); stroke-width:5; stroke-linecap:round; stroke-linejoin:round;
-    opacity:0; stroke-dasharray:6 4}
-  .stroke-panel.writing .median-path{opacity:.6}
   .brush{position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%;
     background:radial-gradient(circle at 35% 30%, #6b5642, #201812 70%); opacity:0; pointer-events:none; z-index:4;
     box-shadow:0 1px 3px rgba(30,20,10,.35)}
   .brush.on{opacity:1}
-  .ink-panel{position:relative}
+  .ink-note{position:absolute; top:-14px; left:22px; background:var(--vermilion); color:#fff5e8;
+    font-size:13px; font-weight:700; letter-spacing:.18em; padding:4px 14px; border-radius:3px; transform:rotate(-1deg)}
   .ink-blob{position:absolute; border-radius:50%; pointer-events:none; z-index:3; opacity:0;
     background:radial-gradient(circle, rgba(32,24,18,.16), rgba(32,24,18,0) 70%)}
   .ink-stroke.settled{animation:inkSettle 1.1s ease-out}
   @keyframes inkSettle{0%{opacity:.55}100%{opacity:1}}
   .review .median-path{opacity:0}
-  .layer .inkcraft{width:min(310px,46vw); height:auto}
-  .layer .inkcraft .ink-stroke{opacity:1}
-  .layer .inkcraft .median-path{display:none}
-  .layer .inkcraft .badge{display:none}
+  .stroke-text h3{margin:0 0 10px; font-size:20px; font-weight:900; letter-spacing:.1em; color:#211a12}
+  .stroke-text p{color:#5b4f3d; font-size:14.5px; margin:0 0 18px; max-width:34em}
+  .actions{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{border:2px solid #211a12; background:#211a12; color:#f8f1de; font-family:var(--serif);
+    font-size:15px; font-weight:600; letter-spacing:.1em; padding:10px 26px; border-radius:999px; cursor:pointer}
+  .btn:hover{background:var(--vermilion); border-color:var(--vermilion)}
+  .btn.ghost{background:transparent; color:#211a12}
+  .btn.ghost:hover{background:#211a12; color:#f8f1de}
+  .btn:focus-visible{outline:3px solid var(--vermilion); outline-offset:2px}
+  /* ------- surname ------- */
+  .surname-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:820px){ .surname-grid{grid-template-columns:1fr} }
+  .surname-grid .card{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#1a1510,#120e0a); padding:20px 20px 14px}
+  .surname-grid h3{margin:0 0 8px; font-size:17px; font-weight:900; letter-spacing:.1em}
+  .surname-grid p{margin:0; color:var(--paper-dim); font-size:14px}
   /* ------- finale ------- */
-  .finale{text-align:center; padding:70px 0 26px}
+  .finale{text-align:center; padding:76px 0 26px}
   .finale .big{font-size:clamp(34px,6vw,54px); font-weight:900; letter-spacing:.3em; text-indent:.3em}
-  .finale p{color:var(--ink-soft); margin:14px auto 0; max-width:32em; font-size:15px}
-  footer{padding:30px 0 54px; text-align:center; color:var(--ink-soft); font-size:12.5px; letter-spacing:.2em}
+  .finale p{color:var(--paper-dim); margin:14px auto 0; max-width:32em; font-size:15px}
+  footer{padding:30px 0 54px; text-align:center; color:var(--paper-dim); font-size:12.5px; letter-spacing:.2em}
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){
@@ -152,7 +167,9 @@
   }
 </style>
 </head>
-<body>
+<body data-era="0">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
 <div class="wrap">
 
   <header class="hero">
@@ -160,8 +177,8 @@
       <svg class="hero-glyph-ink inkcraft" viewBox="0 0 1024 1024" role="img" aria-label="周"></svg>
       <div class="seal">周</div>
     </div>
-    <h1>周 · 字的演化</h1>
-    <p class="hero-sub">从甲骨刻痕到纸上狂草 —— <b>一字三千年</b></p>
+    <h1>周 · 一字三千年</h1>
+    <p class="hero-sub">从甲骨刻痕到纸上狂草 —— <b>看一个字活过三千年</b></p>
     <p class="scroll-hint"><span>展卷 ↓</span></p>
   </header>
 
@@ -173,38 +190,48 @@
   <section class="reveal" id="morph">
     <h2 class="sec-title"><span class="cn">三千年变形</span><span class="en">The Morph</span></h2>
     <div class="stage">
+      <div class="side-text" id="sideText" aria-hidden="true">甲骨文</div>
       <div class="stage-inner" id="stageInner">
         <!-- 甲骨文（示意） -->
         <div class="layer" data-era="0">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round">
-            <path d="M20 22 L80 18 L83 80 L21 84 Z"/>
-            <path d="M32 21 L33 82"/><path d="M44 20 L44 83"/><path d="M56 20 L56 83"/><path d="M68 19 L69 82"/>
-            <path d="M50 9 q3 4 1 9"/>
+          <svg viewBox="0 0 100 100" fill="none">
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M20 22 L80 18 L83 80 L21 84 Z"/>
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M32 21 L33 82"/>
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M44 20 L44 83"/>
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M56 20 L56 83"/>
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M68 19 L69 82"/>
+            <path class="draw-path" stroke="#d8c39a" stroke-width="3.4" d="M50 9 q3 4 1 9"/>
           </svg>
         </div>
         <!-- 金文（示意） -->
         <div class="layer" data-era="1">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#4f3b26" stroke-width="5" stroke-linecap="round">
-            <path d="M24 18 Q50 10 76 18 Q85 22 83 50 Q81 78 76 82 Q50 90 24 82 Q17 78 19 50 Q21 22 24 18Z"/>
-            <path d="M40 16 Q38 50 40 84"/><path d="M60 16 Q62 50 60 84"/>
-            <circle cx="50" cy="8" r="2.6" fill="#4f3b26" stroke="none"/>
+          <svg viewBox="0 0 100 100" fill="none">
+            <path class="draw-path" stroke="#c9b183" stroke-width="3.6" d="M24 18 Q50 10 76 18 Q85 22 83 50 Q81 78 76 82 Q50 90 24 82 Q17 78 19 50 Q21 22 24 18Z"/>
+            <path class="draw-path" stroke="#c9b183" stroke-width="3.6" d="M40 16 Q38 50 40 84"/>
+            <path class="draw-path" stroke="#c9b183" stroke-width="3.6" d="M60 16 Q62 50 60 84"/>
+            <circle cx="50" cy="8" r="2.6" fill="#c9b183" stroke="none"/>
           </svg>
         </div>
         <!-- 小篆（示意） -->
         <div class="layer" data-era="2">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#2f2a24" stroke-width="4" stroke-linecap="round">
-            <rect x="24" y="16" width="52" height="68"/>
-            <path d="M37 16 V84"/><path d="M63 16 V84"/>
-            <path d="M24 39 H76"/><path d="M24 61 H76"/>
-            <path d="M50 5 V13"/>
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect class="draw-path" stroke="#d3c4a4" stroke-width="3" x="24" y="16" width="52" height="68"/>
+            <path class="draw-path" stroke="#d3c4a4" stroke-width="3" d="M37 16 V84"/>
+            <path class="draw-path" stroke="#d3c4a4" stroke-width="3" d="M63 16 V84"/>
+            <path class="draw-path" stroke="#d3c4a4" stroke-width="3" d="M24 39 H76"/>
+            <path class="draw-path" stroke="#d3c4a4" stroke-width="3" d="M24 61 H76"/>
+            <path class="draw-path" stroke="#d3c4a4" stroke-width="3" d="M50 5 V13"/>
           </svg>
         </div>
         <!-- 隶书（示意） -->
         <div class="layer" data-era="3">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#37302a" stroke-width="7" stroke-linecap="round">
-            <path d="M18 32 Q50 25 82 32"/>
-            <path d="M24 32 V72"/><path d="M44 31 V71"/><path d="M60 31 V71"/><path d="M78 32 V72"/>
-            <path d="M24 73 Q54 67 88 80"/>
+          <svg viewBox="0 0 100 100" fill="none">
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M18 32 Q50 25 82 32"/>
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M24 32 V72"/>
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M44 31 V71"/>
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M60 31 V71"/>
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M78 32 V72"/>
+            <path class="draw-path" stroke="#e0d0ac" stroke-width="5" d="M24 73 Q54 67 88 80"/>
           </svg>
         </div>
         <!-- 楷书 -->
@@ -225,6 +252,7 @@
           <input type="range" id="eraRange" min="0" max="600" value="0" step="1" aria-label="拖动穿越三千年">
         </div>
         <div class="chips" id="eraChips"></div>
+        <div class="timeline" id="timeline" aria-hidden="true"></div>
         <div class="drag-hint">拖 动 滑 杆 · 从 刻 痕 走 向 狂 草</div>
       </div>
     </div>
@@ -238,8 +266,11 @@
 
   <section class="reveal">
     <h2 class="sec-title"><span class="cn">笔顺八画</span><span class="en">Ink Writing · 真笔形</span></h2>
-    <div class="stroke-panel">
-      <svg viewBox="0 0 1024 1024" class="stroke-svg ink-svg" role="img" aria-label="楷书周 · 真笔形写序"><rect class="guide" x="20" y="20" width="984" height="984" rx="14"/><path class="ink-stroke" data-i="0" d="M 304 754 Q 291 763 271 770 Q 249 779 237 773 Q 225 764 233 751 Q 254 723 259 662 Q 259 443 239 339 Q 235 321 231 302 Q 201 197 125 49 Q 121 42 119 35 Q 118 23 128 26 Q 164 38 232 169 Q 247 200 260 235 Q 317 391 318 600 Q 321 703 323 708 C 325 738 326 742 304 754 Z"/><path class="median-path" data-i="0" d="M245 760 L278 732 L288 703 L287 525 L269 357 L244 262 L208 168 L149 61 L128 35"/><path class="ink-stroke" data-i="1" d="M 323 708 Q 333 708 345 710 Q 691 779 720 746 Q 736 737 742 664 Q 761 421 749 145 Q 748 103 733 93 Q 717 83 642 105 Q 626 109 626 99 Q 627 92 640 84 Q 707 33 741 -5 Q 763 -26 776 -23 Q 789 -20 801 10 Q 817 56 817 126 Q 796 514 798 659 Q 799 702 811 727 Q 824 751 813 764 Q 801 780 750 806 Q 723 818 674 802 Q 494 768 304 754 C 274 752 293 704 323 708 Z"/><path class="median-path" data-i="1" d="M312 751 L338 733 L355 733 L594 771 L706 782 L741 773 L771 744 L783 223 L780 102 L759 49 L703 65 L634 99"/><path class="ink-stroke" data-i="2" d="M 533 563 Q 650 588 655 592 Q 662 599 659 606 Q 652 616 627 622 Q 608 626 537 605 L 491 593 Q 446 586 400 580 Q 369 576 391 560 Q 421 544 489 554 Q 490 554 492 554 L 533 563 Z"/><path class="median-path" data-i="2" d="M393 571 L445 567 L543 583 L553 590 L615 602 L649 601"/><path class="ink-stroke" data-i="3" d="M 526 491 Q 529 528 533 563 L 537 605 Q 537 617 539 627 Q 542 643 544 656 Q 553 681 537 694 Q 509 709 491 712 Q 478 713 472 708 Q 466 702 472 690 Q 487 671 491 593 L 492 554 Q 492 520 492 484 C 492 454 524 461 526 491 Z"/><path class="median-path" data-i="3" d="M480 700 L515 670 L511 515 L496 491"/><path class="ink-stroke" data-i="4" d="M 492 484 Q 426 474 349 459 Q 333 456 346 443 Q 373 421 403 429 Q 514 460 659 463 Q 672 463 684 464 Q 700 465 704 472 Q 708 482 694 492 Q 646 525 593 507 Q 563 501 526 491 L 492 484 Z"/><path class="median-path" data-i="4" d="M348 451 L383 446 L630 488 L695 477"/><path class="ink-stroke" data-i="5" d="M 414 353 Q 404 359 374 365 Q 362 368 359 363 Q 352 359 360 342 Q 384 291 397 209 Q 398 184 413 167 Q 429 146 435 161 Q 439 171 439 190 L 436 221 Q 426 297 424 323 C 422 349 422 349 414 353 Z"/><path class="median-path" data-i="5" d="M368 355 L397 322 L425 167"/><path class="ink-stroke" data-i="6" d="M 627 243 Q 648 310 677 330 Q 692 348 678 363 Q 662 376 614 398 Q 598 405 578 397 Q 523 373 414 353 C 385 347 394 318 424 323 Q 434 324 448 328 Q 509 338 567 350 Q 583 354 589 348 Q 599 338 582 254 C 576 225 618 214 627 243 Z"/><path class="median-path" data-i="6" d="M425 348 L438 341 L581 374 L601 373 L632 342 L610 272 L622 255"/><path class="ink-stroke" data-i="7" d="M 439 190 Q 443 190 446 188 Q 456 185 471 188 Q 523 201 636 211 Q 646 212 648 222 Q 648 229 627 243 C 608 256 608 256 582 254 Q 575 254 565 251 Q 493 230 436 221 C 406 216 410 198 439 190 Z"/><path class="median-path" data-i="7" d="M444 214 L462 206 L580 230 L638 222"/><g class="badge" transform="translate(245,760)"><circle r="46"/><text text-anchor="middle" dy="27">1</text></g><g class="badge" transform="translate(312,751)"><circle r="46"/><text text-anchor="middle" dy="27">2</text></g><g class="badge" transform="translate(393,571)"><circle r="46"/><text text-anchor="middle" dy="27">3</text></g><g class="badge" transform="translate(480,700)"><circle r="46"/><text text-anchor="middle" dy="27">4</text></g><g class="badge" transform="translate(348,451)"><circle r="46"/><text text-anchor="middle" dy="27">5</text></g><g class="badge" transform="translate(368,355)"><circle r="46"/><text text-anchor="middle" dy="27">6</text></g><g class="badge" transform="translate(425,348)"><circle r="46"/><text text-anchor="middle" dy="27">7</text></g><g class="badge" transform="translate(444,214)"><circle r="46"/><text text-anchor="middle" dy="27">8</text></g></svg>
+    <div class="stroke-panel" id="paperPanel">
+      <span class="ink-note">落纸为字</span>
+      <svg class="stroke-svg ink-svg" viewBox="0 0 1024 1024" role="img" aria-label="楷书周 · 真笔形写序">
+        <rect class="guide" x="20" y="20" width="984" height="984" rx="14"/>
+      </svg>
       <div class="stroke-text">
         <h3>真笔形写序 · 八画</h3>
         <p>这次的字形不是字体文件，是笔形数据本身：八条真实笔画的填充轮廓（起笔、行笔、收笔，粗细起伏俱在）。点「蘸墨落笔」，毛笔沿朱砂中锋轨迹行笔过一遍；写完点「只看字形」去掉红线——剩下的就是一张刚落纸的字。</p>
@@ -275,7 +306,7 @@
     <p>从龟甲上的刻痕到纸上的狂草，「周」换了七副模样，走过了三千年。<br>字形在变，名字不变。</p>
   </div>
 
-  <footer>周字演化长卷 · 甲骨文至草书 · 示意形据字形学梗概绘制</footer>
+  <footer>周字演化长卷 · 甲骨文至草书 · 楷书笔形数据据汉字书写序资料</footer>
 </div>
 
 <script>
@@ -300,12 +331,91 @@
       fact: "草书里的「周」最自由：框架与竖线化作连绵的节奏，结构还在，规矩已让位于气脉。怀素笔下的字，从来不是写字，是跑马。" }
   ];
 
-  /* ---------- scrubber ---------- */
+  /* ---------- ink shape data (real stroke outlines) ---------- */
+  var STROKE_D = ["M 304 754 Q 291 763 271 770 Q 249 779 237 773 Q 225 764 233 751 Q 254 723 259 662 Q 259 443 239 339 Q 235 321 231 302 Q 201 197 125 49 Q 121 42 119 35 Q 118 23 128 26 Q 164 38 232 169 Q 247 200 260 235 Q 317 391 318 600 Q 321 703 323 708 C 325 738 326 742 304 754 Z", "M 323 708 Q 333 708 345 710 Q 691 779 720 746 Q 736 737 742 664 Q 761 421 749 145 Q 748 103 733 93 Q 717 83 642 105 Q 626 109 626 99 Q 627 92 640 84 Q 707 33 741 -5 Q 763 -26 776 -23 Q 789 -20 801 10 Q 817 56 817 126 Q 796 514 798 659 Q 799 702 811 727 Q 824 751 813 764 Q 801 780 750 806 Q 723 818 674 802 Q 494 768 304 754 C 274 752 293 704 323 708 Z", "M 533 563 Q 650 588 655 592 Q 662 599 659 606 Q 652 616 627 622 Q 608 626 537 605 L 491 593 Q 446 586 400 580 Q 369 576 391 560 Q 421 544 489 554 Q 490 554 492 554 L 533 563 Z", "M 526 491 Q 529 528 533 563 L 537 605 Q 537 617 539 627 Q 542 643 544 656 Q 553 681 537 694 Q 509 709 491 712 Q 478 713 472 708 Q 466 702 472 690 Q 487 671 491 593 L 492 554 Q 492 520 492 484 C 492 454 524 461 526 491 Z", "M 492 484 Q 426 474 349 459 Q 333 456 346 443 Q 373 421 403 429 Q 514 460 659 463 Q 672 463 684 464 Q 700 465 704 472 Q 708 482 694 492 Q 646 525 593 507 Q 563 501 526 491 L 492 484 Z", "M 414 353 Q 404 359 374 365 Q 362 368 359 363 Q 352 359 360 342 Q 384 291 397 209 Q 398 184 413 167 Q 429 146 435 161 Q 439 171 439 190 L 436 221 Q 426 297 424 323 C 422 349 422 349 414 353 Z", "M 627 243 Q 648 310 677 330 Q 692 348 678 363 Q 662 376 614 398 Q 598 405 578 397 Q 523 373 414 353 C 385 347 394 318 424 323 Q 434 324 448 328 Q 509 338 567 350 Q 583 354 589 348 Q 599 338 582 254 C 576 225 618 214 627 243 Z", "M 439 190 Q 443 190 446 188 Q 456 185 471 188 Q 523 201 636 211 Q 646 212 648 222 Q 648 229 627 243 C 608 256 608 256 582 254 Q 575 254 565 251 Q 493 230 436 221 C 406 216 410 198 439 190 Z"];
+  function fillInkcraft(svg) {
+    if (!svg) return;
+    var ns = "http://www.w3.org/2000/svg";
+    STROKE_D.forEach(function (d) {
+      var pa = document.createElementNS(ns, "path");
+      pa.setAttribute("class", "ink-stroke"); pa.setAttribute("d", d);
+      svg.appendChild(pa);
+    });
+  }
+  fillInkcraft(document.querySelector(".hero-glyph-ink"));
+  fillInkcraft(document.querySelector(".kai-ink"));
+
+  /* ---------- dust motes ---------- */
+  var dust = document.getElementById("dust");
+  if (dust && dust.getContext) {
+    var dc = dust.getContext("2d");
+    var DW, DH, motes = [];
+    function dResize() {
+      DW = dust.width = window.innerWidth; DH = dust.height = window.innerHeight;
+      motes = [];
+      for (var i = 0; i < (RM ? 0 : 42); i++) {
+        motes.push({ x: Math.random() * DW, y: Math.random() * DH,
+          r: Math.random() * 1.6 + 0.4, v: 0.08 + Math.random() * 0.25,
+          p: Math.random() * 6.28, drift: 0.1 + Math.random() * 0.3 });
+      }
+    }
+    dResize(); window.addEventListener("resize", dResize);
+    if (!RM) (function dDraw(ts) {
+      dc.clearRect(0, 0, DW, DH);
+      dc.fillStyle = "#e8d9b8";
+      for (var j = 0; j < motes.length; j++) {
+        var m = motes[j];
+        m.y -= m.v; m.x += Math.sin(ts / 2600 + m.p) * m.drift * 0.35;
+        if (m.y < -4) { m.y = DH + 4; m.x = Math.random() * DW; }
+        dc.globalAlpha = 0.10 + 0.16 * Math.abs(Math.sin(ts / 1800 + m.p));
+        dc.beginPath(); dc.arc(m.x, m.y, m.r, 0, 6.283); dc.fill();
+      }
+      dc.globalAlpha = 1;
+      requestAnimationFrame(dDraw);
+    })(0);
+  }
+
+  /* ---------- scrubber + era layers ---------- */
   var layers = document.querySelectorAll(".layer");
   var range = document.getElementById("eraRange");
+  var sideText = document.getElementById("sideText");
   var capEra = document.getElementById("capEra"), capYears = document.getElementById("capYears"),
       capForm = document.getElementById("capForm"), capFact = document.getElementById("capFact");
   var currentEra = -1;
+  var drawn = {};
+
+  function primeDraw(layer) {
+    var paths = layer.querySelectorAll(".draw-path");
+    paths.forEach(function (p) {
+      try {
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        p.style.transition = "stroke-dashoffset 1.15s ease";
+      } catch (e) {}
+    });
+  }
+  function playDraw(layer, delay) {
+    var paths = layer.querySelectorAll(".draw-path");
+    paths.forEach(function (p, k) {
+      try {
+        p.style.transitionDelay = (delay + k * 110) + "ms";
+        p.style.strokeDashoffset = "0";
+      } catch (e) {}
+    });
+  }
+  function playKai(layer, delay) {
+    var inkStrokes = layer.querySelectorAll(".ink-stroke");
+    inkStrokes.forEach(function (s2, k) {
+      s2.style.transition = "none";
+      s2.style.opacity = "0";
+      s2.style.transform = "translateY(14px)";
+      void s2.getBoundingClientRect();
+      s2.style.transition = "opacity .45s ease " + (delay + k * 130) + "ms, transform .45s ease " + (delay + k * 130) + "ms";
+      s2.style.opacity = "1";
+      s2.style.transform = "none";
+    });
+  }
 
   var chipsWrap = document.getElementById("eraChips");
   var chips = ERAS.map(function (e, i) {
@@ -316,26 +426,48 @@
     return b;
   });
 
+  /* timeline ticks */
+  var timeline = document.getElementById("timeline");
+  ERAS.forEach(function (e, i) {
+    var t = document.createElement("div");
+    t.className = "tick";
+    t.style.left = (i / 6 * 100) + "%";
+    t.innerHTML = "<span>" + e.name + "</span>";
+    timeline.appendChild(t);
+  });
+
+  layers.forEach(function (l) { primeDraw(l); });
+
   function render(v01) {
     var v = v01 / 100;
     for (var i = 0; i < layers.length; i++) {
       var o = Math.max(0, 1 - Math.abs(v - i));
+      var blur = RM ? 0 : ((1 - o) * 7).toFixed(2);
       layers[i].style.opacity = o.toFixed(3);
-      layers[i].style.transform = "scale(" + (1 - (1 - o) * 0.05).toFixed(3) + ")";
+      layers[i].style.transform = "scale(" + (1 - (1 - o) * 0.045).toFixed(3) + ")";
+      layers[i].style.filter = blur > 0.05 ? "blur(" + blur + "px)" : "none";
       layers[i].style.pointerEvents = o > 0.5 ? "auto" : "none";
     }
-    var idx = Math.round(v);
+    var idx = Math.round(Math.max(0, Math.min(6, v)));
     if (idx !== currentEra) {
       currentEra = idx;
+      document.body.setAttribute("data-era", String(idx));
+      sideText.textContent = ERAS[idx].name;
       capEra.textContent = ERAS[idx].name;
       capYears.textContent = ERAS[idx].years;
       capForm.textContent = ERAS[idx].form;
       capFact.textContent = ERAS[idx].fact;
       chips.forEach(function (c, j) { c.classList.toggle("on", j === idx); });
+      if (!drawn[idx] && !RM) {
+        drawn[idx] = 1;
+        if (idx <= 3) playDraw(layers[idx], 60);
+        else if (idx === 4) playKai(layers[idx], 60);
+      }
     }
   }
   range.addEventListener("input", function () { stopTween(); stopPlay(); render(+range.value); });
   render(0);
+  if (!RM) playDraw(layers[0], 150);
 
   var tween = null;
   function tweenTo(target) {
@@ -347,7 +479,7 @@
     tween = state;
     function frame(ts) {
       if (!t0) t0 = ts;
-      var p = Math.min((ts - t0) / 650, 1);
+      var p = Math.min((ts - t0) / 750, 1);
       var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       var val = from + (target - from) * ease;
       range.value = val; render(val);
@@ -365,8 +497,11 @@
     if (playTimer) { stopPlay(); return; }
     if (RM) { tweenTo(600); return; }
     stopTween();
-    var start = performance.now(), dur = 9000;
+    var start = performance.now(), dur = 11000;
+    drawn = {};
+    layers.forEach(function (l) { primeDraw(l); });
     range.value = 0; render(0);
+    playDraw(layers[0], 150);
     playBtn.textContent = "❚❚";
     playTimer = setInterval(function () {
       var p = (performance.now() - start) / dur;
@@ -379,10 +514,10 @@
   /* ---------- era cards row ---------- */
   var row = document.getElementById("eraRow");
   var eraGlyphs = [
-    '<svg viewBox="0 0 100 100" fill="none" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"><path d="M20 22 L80 18 L83 80 L21 84 Z"/><path d="M32 21 L33 82"/><path d="M44 20 L44 83"/><path d="M56 20 L56 83"/><path d="M68 19 L69 82"/><path d="M50 9 q3 4 1 9"/></svg>',
-    '<svg viewBox="0 0 100 100" fill="none" stroke="#4f3b26" stroke-width="5" stroke-linecap="round"><path d="M24 18 Q50 10 76 18 Q85 22 83 50 Q81 78 76 82 Q50 90 24 82 Q17 78 19 50 Q21 22 24 18Z"/><path d="M40 16 Q38 50 40 84"/><path d="M60 16 Q62 50 60 84"/><circle cx="50" cy="8" r="2.6" fill="#4f3b26" stroke="none"/></svg>',
-    '<svg viewBox="0 0 100 100" fill="none" stroke="#2f2a24" stroke-width="4" stroke-linecap="round"><rect x="24" y="16" width="52" height="68"/><path d="M37 16 V84"/><path d="M63 16 V84"/><path d="M24 39 H76"/><path d="M24 61 H76"/><path d="M50 5 V13"/></svg>',
-    '<svg viewBox="0 0 100 100" fill="none" stroke="#37302a" stroke-width="7" stroke-linecap="round"><path d="M18 32 Q50 25 82 32"/><path d="M24 32 V72"/><path d="M44 31 V71"/><path d="M60 31 V71"/><path d="M78 32 V72"/><path d="M24 73 Q54 67 88 80"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="none"><path stroke="#d8c39a" stroke-width="4" stroke-linecap="round" d="M20 22 L80 18 L83 80 L21 84 Z M32 21 L33 82 M44 20 L44 83 M56 20 L56 83 M68 19 L69 82 M50 9 q3 4 1 9"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="none"><path stroke="#c9b183" stroke-width="4" stroke-linecap="round" d="M24 18 Q50 10 76 18 Q85 22 83 50 Q81 78 76 82 Q50 90 24 82 Q17 78 19 50 Q21 22 24 18Z M40 16 Q38 50 40 84 M60 16 Q62 50 60 84"/><circle cx="50" cy="8" r="2.6" fill="#c9b183"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="none"><rect stroke="#d3c4a4" stroke-width="3.4" x="24" y="16" width="52" height="68"/><path stroke="#d3c4a4" stroke-width="3.4" stroke-linecap="round" d="M37 16 V84 M63 16 V84 M24 39 H76 M24 61 H76 M50 5 V13"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="none"><path stroke="#e0d0ac" stroke-width="6" stroke-linecap="round" d="M18 32 Q50 25 82 32 M24 32 V72 M44 31 V71 M60 31 V71 M78 32 V72 M24 73 Q54 67 88 80"/></svg>',
     '<svg class="inkcraft card-ink" viewBox="0 0 1024 1024" role="img" aria-label="楷书周"></svg>',
     '<span class="glyph-font xing">周</span>',
     '<span class="glyph-font cao">周</span>'
@@ -399,33 +534,50 @@
     });
     row.appendChild(card);
   });
+  fillInkcraft(document.querySelector(".card-ink"));
 
-  /* ---------- ink strokes (real brush shapes) ---------- */
-  var STROKE_D = ["M 304 754 Q 291 763 271 770 Q 249 779 237 773 Q 225 764 233 751 Q 254 723 259 662 Q 259 443 239 339 Q 235 321 231 302 Q 201 197 125 49 Q 121 42 119 35 Q 118 23 128 26 Q 164 38 232 169 Q 247 200 260 235 Q 317 391 318 600 Q 321 703 323 708 C 325 738 326 742 304 754 Z","M 323 708 Q 333 708 345 710 Q 691 779 720 746 Q 736 737 742 664 Q 761 421 749 145 Q 748 103 733 93 Q 717 83 642 105 Q 516 127 348 161 Q 329 165 323 708 Z","M 533 563 Q 650 588 655 592 Q 662 599 659 606 Q 652 616 627 622 Q 608 627 585 618 Q 554 605 541 591 Q 533 581 532 575 Q 532 568 533 563 Z","M 526 491 Q 529 528 533 563 L 537 605 Q 537 617 539 627 Q 542 643 544 645 Q 546 649 542 656 Q 532 672 521 654 Q 514 643 512 623 Q 510 573 512 525 Q 515 497 522 489 Q 525 488 526 491 Z","M 492 484 Q 426 474 349 459 Q 333 456 346 443 Q 373 421 403 429 Q 514 452 622 480 Q 636 484 634 495 Q 631 507 603 508 Q 548 503 492 484 Z","M 414 353 Q 404 359 374 365 Q 362 368 359 363 Q 352 359 360 342 Q 384 325 414 340 Q 424 346 414 353 Z","M 627 243 Q 648 310 677 330 Q 692 348 678 363 Q 662 376 614 398 Q 598 405 594 397 Q 592 387 605 375 Q 622 356 625 320 Q 625 273 618 246 Q 620 240 627 243 Z","M 439 190 Q 443 190 446 188 Q 456 185 471 188 Q 523 201 636 211 Q 646 212 648 222 Q 648 229 627 243 C 608 256 608 256 582 254 Q 575 254 565 251 Q 493 230 436 221 C 406 216 410 198 439 190 Z"];
-  var inkTargets = document.querySelectorAll(".inkcraft");
-  inkTargets.forEach(function (svg) {
+  /* ---------- brush writing on paper ---------- */
+  var MEDIAN_D = ["M245 760 L278 732 L288 703 L287 525 L269 357 L244 262 L208 168 L149 61 L128 35", "M312 751 L338 733 L355 733 L594 771 L706 782 L741 773 L771 744 L783 223 L780 102 L759 49 L703 65 L634 99", "M393 571 L445 567 L543 583 L553 590 L615 602 L649 601", "M480 700 L515 670 L511 515 L496 491", "M348 451 L383 446 L630 488 L695 477", "M368 355 L397 322 L425 167", "M425 348 L438 341 L581 374 L601 373 L632 342 L610 272 L622 255", "M444 214 L462 206 L580 230 L638 222"];
+  var paper = document.getElementById("paperPanel");
+  var paperSvg = paper.querySelector(".ink-svg");
+  (function buildPaperStrokes() {
     var ns = "http://www.w3.org/2000/svg";
-    STROKE_D.forEach(function (d) {
+    var guide = paperSvg.querySelector(".guide");
+    STROKE_D.forEach(function (d, i) {
       var pa = document.createElementNS(ns, "path");
-      pa.setAttribute("class", "ink-stroke"); pa.setAttribute("d", d);
-      svg.appendChild(pa);
+      pa.setAttribute("class", "ink-stroke"); pa.setAttribute("data-i", String(i)); pa.setAttribute("d", d);
+      paperSvg.appendChild(pa);
+      var mp = document.createElementNS(ns, "path");
+      mp.setAttribute("class", "median-path"); mp.setAttribute("data-i", String(i)); mp.setAttribute("d", MEDIAN_D[i]);
+      paperSvg.appendChild(mp);
+      var g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "badge");
+      var m = MEDIAN_D[i].match(/M\s*([-\d.]+)[ ,]([-\d.]+)/);
+      var bx = m ? +m[1] : 60, by = m ? +m[2] : 60;
+      g.setAttribute("transform", "translate(" + bx + "," + by + ")");
+      var ci = document.createElementNS(ns, "circle"); ci.setAttribute("r", "46");
+      var tx = document.createElementNS(ns, "text");
+      tx.setAttribute("text-anchor", "middle"); tx.setAttribute("dy", "27");
+      tx.textContent = String(i + 1);
+      g.appendChild(ci); g.appendChild(tx);
+      paperSvg.appendChild(g);
     });
-  });
+    if (guide) paperSvg.insertBefore(guide, paperSvg.firstChild);
+  })();
 
-  var panel = document.querySelector(".stroke-panel");
-  var strokes = panel.querySelectorAll(".ink-stroke");
-  var meds = panel.querySelectorAll(".median-path");
-  var badges = panel.querySelectorAll(".badge");
+  var strokes = paper.querySelectorAll(".ink-stroke");
+  var meds = paper.querySelectorAll(".median-path");
+  var badges = paper.querySelectorAll(".badge");
   var brushEl = document.createElement("div");
   brushEl.className = "brush"; brushEl.id = "brushDot";
   brushEl.setAttribute("aria-hidden", "true");
-  panel.classList.add("ink-panel");
-  panel.appendChild(brushEl);
+  paper.appendChild(brushEl);
 
   var blobs = [];
   for (var b = 0; b < 8; b++) {
     var bl = document.createElement("div"); bl.className = "ink-blob";
-    panel.appendChild(bl); blobs.push(bl);
+    bl.style.transition = "opacity .9s ease";
+    paper.appendChild(bl); blobs.push(bl);
   }
 
   var writing = false, reviewMode = false;
@@ -433,7 +585,7 @@
 
   function posBrushAt(svgEl, pt) {
     var svgRect = svgEl.getBoundingClientRect();
-    var panelRect = panel.getBoundingClientRect();
+    var panelRect = paper.getBoundingClientRect();
     var x = svgRect.left - panelRect.left + (pt.x / 1024) * svgRect.width;
     var y = svgRect.top - panelRect.top + (pt.y / 1024) * svgRect.height;
     brushEl.style.left = x + "px"; brushEl.style.top = y + "px";
@@ -443,19 +595,26 @@
     var bl = blobs[i]; if (!bl) return;
     var size = 46 + Math.random() * 26;
     bl.style.width = bl.style.height = size + "px";
-    var panelRect = panel.getBoundingClientRect();
     bl.style.left = (x + (Math.random() * 30 - 15)) + "px";
     bl.style.top = (y + (Math.random() * 30 - 15)) + "px";
     bl.style.opacity = "1";
-    setTimeout(function () { bl.style.opacity = "0"; bl.style.transition = "opacity .9s ease"; }, 120);
+    setTimeout(function () { bl.style.opacity = "0"; }, 120);
+  }
+
+  function resetInkVisuals() {
+    strokes.forEach(function (s) { s.style.opacity = "0"; s.classList.remove("settled"); });
+    meds.forEach(function (m) { m.style.opacity = "0"; });
+    badges.forEach(function (b) { b.style.opacity = "0"; });
+    brushEl.classList.remove("on");
+    blobs.forEach(function (bl) { bl.style.opacity = "0"; });
   }
 
   function writeStrokes() {
     if (writing) return;
     writing = true; reviewMode = false;
-    panel.classList.add("writing"); panel.classList.remove("review");
+    paper.classList.add("writing"); paper.classList.remove("review");
     resetInkVisuals();
-    var svgEl = panel.querySelector(".ink-svg");
+    var svgEl = paperSvg;
     var i = 0, total = strokes.length;
 
     function nextStroke() {
@@ -489,7 +648,7 @@
           var pt = med.getPointAtLength(eased * len);
           posBrushAt(svgEl, pt);
           if (Math.random() < 0.08) showBlob(idx, brushEl.offsetLeft, brushEl.offsetTop);
-        } catch (e) { /* getPointAtLength on detached path */ }
+        } catch (e) {}
         if (t >= 1) finish();
       }
       var tickId = setInterval(tick, 16);
@@ -498,17 +657,9 @@
     nextStroke();
   }
 
-  function resetInkVisuals() {
-    strokes.forEach(function (s) { s.style.opacity = "0"; s.classList.remove("settled"); });
-    meds.forEach(function (m) { m.style.opacity = "0"; });
-    badges.forEach(function (b) { b.style.opacity = "0"; });
-    brushEl.classList.remove("on");
-    blobs.forEach(function (bl) { bl.style.opacity = "0"; });
-  }
-
   function showReview() {
     reviewMode = true;
-    panel.classList.add("review"); panel.classList.remove("writing");
+    paper.classList.add("review"); paper.classList.remove("writing");
     strokes.forEach(function (s) { s.style.transition = "none"; s.style.opacity = "1"; });
     meds.forEach(function (m) { m.style.opacity = "0"; });
     brushEl.classList.remove("on");
@@ -521,7 +672,7 @@
   if (strokeReview) strokeReview.addEventListener("click", showReview);
   var strokeReset = document.getElementById("strokeReset");
   if (strokeReset) strokeReset.addEventListener("click", function () {
-    panel.classList.remove("writing"); panel.classList.remove("review");
+    paper.classList.remove("writing"); paper.classList.remove("review");
     resetInkVisuals();
   });
   resetInkVisuals();
