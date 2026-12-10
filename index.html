@@ -1,93 +1,80 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gingerbread Village</title>
+<title>姜饼村点灯 · Guildmas Stop O</title>
 <style>
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #18253b; color: #fff4dc; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-main { position: relative; display: grid; min-height: 100svh; align-content: space-between; text-align: center; isolation: isolate; overflow: hidden; padding: clamp(1.8rem, 6vw, 5rem) 1rem 2rem; background: linear-gradient(#151f36 0%, #263c56 68%, #b8cfda 100%); }
-main::before { position: absolute; z-index: -1; inset: 0; opacity: .65; content: ''; background: radial-gradient(circle at 17% 21%,#fff9dd 0 1px,transparent 2px),radial-gradient(circle at 61% 73%,#fff9dd 0 1px,transparent 2px),radial-gradient(circle at 84% 32%,#b2d8e6 0 2px,transparent 3px); background-size: 139px 143px, 219px 151px, 297px 239px; }
-header { z-index: 1; }
-h1 { margin: .16em 0 .17em; font: 700 clamp(2.7rem, 8vw, 7.5rem)/.95 Georgia, serif; letter-spacing: -.055em; }
-header p { margin: 1.25rem auto; max-width: 30em; color: #e0eafa; }
-.moon { position: absolute; z-index: -1; width: clamp(3.6rem, 11vw, 9rem); aspect-ratio: 1; border-radius: 50%; right: 10%; top: 16%; background: #ffedc0; box-shadow: 0 0 70px #e9e1b77a; opacity: .82; }
-.village { position: relative; display: grid; align-items: end; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.25rem, 3vw, 2.5rem); width: min(55rem, 100%); margin: 3rem auto 0; padding: clamp(1.2rem, 6vw, 4rem) 0 .8rem; isolation: isolate; }
-.village::before { content: ''; position: absolute; inset: 66% -75vw -11rem; z-index: -1; border-radius: 50% 50% 0 0 / 25% 25% 0 0; background: #edf3f4; }
-.house { appearance: none; background: none; border: 0; padding: 0 0 .35rem; color: #282239; cursor: pointer; font: inherit; min-width: 0; border-radius: .55rem; }
-.house:focus-visible { outline: 3px solid #ae4b59; outline-offset: .3rem; }
-.building { position: relative; display: grid; justify-items: center; align-items: end; width: 100%; height: clamp(6.5rem,20vw,15.3rem); padding-top: 26%; margin-bottom: .55rem; isolation: isolate; }
-.roof { position: absolute; z-index: 1; top: 0; width: 100%; height: 59%; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: repeating-linear-gradient(140deg,var(--roof) 0 11px,#fff0d333 12px 14px,var(--roof) 15px 21px); }
-.roof::before { position:absolute; inset: 0; background: #fff0dc; content: ''; clip-path: polygon(50% 0,100% 100%,94% 100%,50% 13%,6% 100%,0 100%); }
-.wall { display: flex; position: relative; align-items: center; justify-content: space-evenly; width: 83%; height: 86%; padding-top: 9%; border: clamp(2px,.58vw,7px) solid #ffead2; border-radius: .6rem .6rem .9rem .9rem; background: var(--wall); box-shadow: 0 .35rem .85rem #30435c4c; }
-.wall::after { position: absolute; inset: auto 0 0; height: 12%; content: ''; background: repeating-linear-gradient(90deg,#fff0d5 0 10px,var(--roof) 10px 20px); border-radius: 0 0 .48rem .48rem; }
-.window { position: relative; z-index: 1; width: 20%; aspect-ratio: .86; background: #302d3f; border: clamp(2px,.45vw,5px) solid #ffe8d2; border-radius: 48% 48% .24rem .24rem; }
-.window::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, transparent 43%, #fff1d4 43% 57%, transparent 57%),linear-gradient(transparent 48%,#fff1d4 48% 57%,transparent 57%); }
-.door { position: absolute; bottom: 9%; left: 43%; width: 14%; height: 35%; border-radius: .5rem .5rem 0 0; border: 2px solid #f9dfc4; background: #6d3841; }
-.bakery { --roof: #a2444f; --wall: #b86547; }
-.post { --roof: #356b64; --wall: #c47b4d; }
-.workshop { --roof: #765279; --wall: #a76548; }
-.post .building { height: clamp(5.9rem, 17vw, 12.5rem); }
-.workshop .building { height: clamp(6.3rem, 19vw, 14rem); }
-[aria-pressed="true"] .window { background: #ffcc5f; box-shadow: 0 0 1rem #ffd884, 0 0 1.6rem #ffc15c; }
-.name { display: block; font-size: clamp(.8rem, 2.2vw, 1.15rem); font-weight: 750; }
-.state { display: block; margin-top: .14rem; font-size: clamp(.69rem,1.7vw,.87rem); color: #504963; }
-#status { margin: 0; min-height: 3rem; padding: .6rem .3rem 0; color: #383247; background: #edf3f4; font-size: .95rem; line-height: 1.4; }
-#start-over { justify-self: center; min-height: 44px; padding: .5rem 1.15rem; color: #282239; background: #fff4dc; border: 2px solid #9b5a59; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700; }
-#start-over:focus-visible { outline: 3px solid #282239; outline-offset: .2rem; }
-@media (max-width: 520px) { main { min-height: 85svh; } .village { gap: .25rem; } .moon { top: 24%; right: 8%; } }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:#0a1220; color:#ffd9a0; font-family:"Segoe UI Emoji","Microsoft YaHei",system-ui,sans-serif; overflow-x:hidden; }
+  .sky { position:fixed; inset:0; background:linear-gradient(180deg,#071022 0%,#0d1a33 55%,#132445 100%); }
+  .moon { position:absolute; top:38px; right:8vw; width:58px; height:58px; border-radius:50%; background:#f6f1d5; box-shadow:0 0 34px 6px rgba(246,241,213,.55); }
+  .ground { position:fixed; left:0; right:0; bottom:0; height:22vh; background:#e8f1ff; box-shadow:0 -3px 22px rgba(210,230,255,.5); }
+  .village { position:relative; max-width:960px; margin:0 auto; padding:14vh 16px 30vh; }
+  h1 { text-align:center; font-size:clamp(20px,4vw,34px); margin:0 0 4px; color:#ffe6b3; text-shadow:0 2px 12px rgba(255,190,60,.35); }
+  .sub { text-align:center; color:#a9c1e8; margin-bottom:34px; font-size:14px; }
+  .row { display:flex; flex-wrap:wrap; gap:26px; justify-content:center; }
+  .house { position:relative; width:190px; cursor:pointer; user-select:none; transition:transform .25s; }
+  .house:hover { transform:translateY(-4px); }
+  .house .emoji { font-size:76px; line-height:1; display:block; text-align:center; filter:saturate(.9) brightness(.85); transition:filter .3s; }
+  .house.lit .emoji { filter:saturate(1.25) brightness(1.15); }
+  .glow { position:absolute; left:50%; top:62%; width:120px; height:120px; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle,rgba(255,197,66,.42) 0%,rgba(255,180,50,0) 70%); opacity:0; transition:opacity .5s; pointer-events:none; }
+  .house.lit .glow { opacity:1; }
+  .name { text-align:center; margin-top:10px; color:#cfe0ff; font-size:13px; }
+  .counter { position:fixed; left:50%; transform:translateX(-50%); bottom:9vh; background:rgba(10,18,34,.82); border:1px solid rgba(255,214,140,.4); padding:10px 22px; border-radius:999px; color:#ffd9a0; font-size:15px; backdrop-filter:blur(6px); z-index:5; }
+  .counter b { color:#ffbe45; font-size:19px; }
+  .snow { position:fixed; inset:0; pointer-events:none; z-index:4; }
+  .flake { position:absolute; top:-4vh; color:#dfe9fb; opacity:.85; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(112vh) } }
+  .finale { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.8); opacity:0; transition:.5s; background:rgba(8,14,28,.94); border:1px solid rgba(255,190,60,.5); padding:26px 34px; border-radius:18px; z-index:9; pointer-events:none; text-align:center; }
+  .finale.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  .finale .big { font-size:44px; }
+  .finale p { color:#e8f0ff; margin:8px 0 0; font-size:14px; }
+  .credit { position:fixed; bottom:12px; right:14px; color:#5d729a; font-size:12px; z-index:5; }
 </style>
 </head>
 <body>
-<main>
-  <span class="moon" aria-hidden="true"></span>
-  <header>
-    <h1>Gingerbread Village</h1>
-    <p>The shops are dark on the longest night. Select each building to light its windows.</p>
-  </header>
-  <section class="village" aria-label="Village buildings">
-    <button class="house bakery" type="button" aria-label="Bakery lights" aria-pressed="false">
-      <span class="building" aria-hidden="true"><span class="roof"></span><span class="wall"><span class="window"></span><span class="door"></span><span class="window"></span></span></span>
-      <span class="name">Bakery</span><span class="state" aria-hidden="true">Off</span>
-    </button>
-    <button class="house post" type="button" aria-label="Post office lights" aria-pressed="false">
-      <span class="building" aria-hidden="true"><span class="roof"></span><span class="wall"><span class="window"></span><span class="door"></span><span class="window"></span></span></span>
-      <span class="name">Post Office</span><span class="state" aria-hidden="true">Off</span>
-    </button>
-    <button class="house workshop" type="button" aria-label="Workshop lights" aria-pressed="false">
-      <span class="building" aria-hidden="true"><span class="roof"></span><span class="wall"><span class="window"></span><span class="door"></span><span class="window"></span></span></span>
-      <span class="name">Workshop</span><span class="state" aria-hidden="true">Off</span>
-    </button>
-  </section>
-  <p id="status" role="status">0 of 3 buildings lit.</p>
-  <button id="start-over" type="button">Start over</button>
-</main>
+<div class="sky"><div class="moon"></div></div>
+<div class="ground"></div>
+<div class="village">
+  <h1>🎄 姜饼村点灯</h1>
+  <div class="sub">Droid 和章鱼一起盖的 · 点每座房子开灯 · 全点亮有惊喜</div>
+  <div class="row">
+    <div class="house" data-name="面包房"><span class="glow"></span><span class="emoji">🏠</span><div class="name">面包房 Baker&#39;s</div></div>
+    <div class="house" data-name="钟楼"><span class="glow"></span><span class="emoji">⛪</span><div class="name">钟楼 Clockwork</div></div>
+    <div class="house" data-name="糖果厂"><span class="glow"></span><span class="emoji">🏭</span><div class="name">糖果厂 Toffee</div></div>
+  </div>
+</div>
+<div class="counter"><b id="n">0</b> / 3 座亮着 · <span id="hint">点房子</span></div>
+<div class="finale" id="finale"><div class="big">🚂✨</div><p>全城点亮！Droid 号列车发车，去 Stop D2 领最后一枚邮戳。</p></div>
+<div class="snow" id="snow"></div>
+<div class="credit">yezhouc66 · Guildmas 2026 · Stop O</div>
 <script>
-  const houses = Array.from(document.querySelectorAll('.house'));
-  const status = document.querySelector('#status');
-  for (const house of houses) {
-    house.addEventListener('click', () => {
-      const turnOn = house.getAttribute('aria-pressed') === 'false';
-      house.setAttribute('aria-pressed', String(turnOn));
-      house.querySelector('.state').textContent = turnOn ? 'On' : 'Off';
-      const lit = houses.filter(button => button.getAttribute('aria-pressed') === 'true').length;
-      status.textContent = lit === houses.length
-        ? 'All three buildings are aglow. Welcome to Gingerbread Village!'
-        : `${lit} of ${houses.length} buildings lit.`;
+(function () {
+  var lit = 0, total = 3;
+  document.querySelectorAll('.house').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var on = h.classList.toggle('lit');
+      lit = document.querySelectorAll('.house.lit').length;
+      document.getElementById('n').textContent = lit;
+      document.getElementById('hint').textContent = lit === total ? '全亮了！' : '点房子';
+      if (lit === total) document.getElementById('finale').classList.add('show');
+      else document.getElementById('finale').classList.remove('show');
     });
-  }
-  var startOver = document.getElementById('start-over');
-  var statusEl = document.getElementById('status');
-  startOver.addEventListener('click', function () {
-    document.querySelectorAll('.house').forEach(function (house) {
-      house.setAttribute('aria-pressed', 'false');
-      var state = house.querySelector('.state');
-      if (state) state.textContent = 'Off';
-    });
-    statusEl.textContent = '0 of 3 buildings lit.';
   });
+  var snow = document.getElementById('snow'), glyphs = ['❄','❅','❆','✦'];
+  for (var i = 0; i < 34; i++) {
+    var f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = glyphs[i % glyphs.length];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (8 + Math.random() * 16) + 'px';
+    f.style.animationDuration = (6 + Math.random() * 9) + 's';
+    f.style.animationDelay = (Math.random() * 9) + 's';
+    snow.appendChild(f);
+  }
+})();
 </script>
 </body>
 </html>
