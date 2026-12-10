@@ -3,81 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>姜饼村点灯 · Guildmas Stop O</title>
+<title>姜饼村点灯 · The Gingerbread Village</title>
 <meta property="og:title" content="姜饼村点灯 · Tap to Light Up">
-<meta property="og:description" content="Built with Droid during #Guildmas — tap the 3 houses, light them all, and the train departs. 🚂">
+<meta property="og:description" content="Built with Droid during #Guildmas — tap the 3 houses, light them all, and the Droid Express departs. 🚂">
 <meta property="og:image" content="https://yezhouc66-crypto.github.io/guildmas-builds/og-image.png">
-
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; background:#0a1220; color:#ffd9a0; font-family:"Segoe UI Emoji","Microsoft YaHei",system-ui,sans-serif; overflow-x:hidden; }
-  .sky { position:fixed; inset:0; background:linear-gradient(180deg,#071022 0%,#0d1a33 55%,#132445 100%); }
-  .moon { position:absolute; top:38px; right:8vw; width:58px; height:58px; border-radius:50%; background:#f6f1d5; box-shadow:0 0 34px 6px rgba(246,241,213,.55); }
-  .ground { position:fixed; left:0; right:0; bottom:0; height:22vh; background:#e8f1ff; box-shadow:0 -3px 22px rgba(210,230,255,.5); }
-  .village { position:relative; max-width:960px; margin:0 auto; padding:14vh 16px 30vh; }
-  h1 { text-align:center; font-size:clamp(20px,4vw,34px); margin:0 0 4px; color:#ffe6b3; text-shadow:0 2px 12px rgba(255,190,60,.35); }
-  .sub { text-align:center; color:#a9c1e8; margin-bottom:34px; font-size:14px; }
-  .row { display:flex; flex-wrap:wrap; gap:26px; justify-content:center; }
-  .house { position:relative; width:190px; cursor:pointer; user-select:none; transition:transform .25s; }
-  .house:hover { transform:translateY(-4px); }
-  .house .emoji { font-size:76px; line-height:1; display:block; text-align:center; filter:saturate(.9) brightness(.85); transition:filter .3s; }
-  .house.lit .emoji { filter:saturate(1.25) brightness(1.15); }
-  .glow { position:absolute; left:50%; top:62%; width:120px; height:120px; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle,rgba(255,197,66,.42) 0%,rgba(255,180,50,0) 70%); opacity:0; transition:opacity .5s; pointer-events:none; }
-  .house.lit .glow { opacity:1; }
-  .name { text-align:center; margin-top:10px; color:#cfe0ff; font-size:13px; }
-  .counter { position:fixed; left:50%; transform:translateX(-50%); bottom:9vh; background:rgba(10,18,34,.82); border:1px solid rgba(255,214,140,.4); padding:10px 22px; border-radius:999px; color:#ffd9a0; font-size:15px; backdrop-filter:blur(6px); z-index:5; }
-  .counter b { color:#ffbe45; font-size:19px; }
-  .snow { position:fixed; inset:0; pointer-events:none; z-index:4; }
-  .flake { position:absolute; top:-4vh; color:#dfe9fb; opacity:.85; animation:fall linear infinite; }
-  @keyframes fall { to { transform:translateY(112vh) } }
-  .finale { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.8); opacity:0; transition:.5s; background:rgba(8,14,28,.94); border:1px solid rgba(255,190,60,.5); padding:26px 34px; border-radius:18px; z-index:9; pointer-events:none; text-align:center; }
-  .finale.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
-  .finale .big { font-size:44px; }
-  .finale p { color:#e8f0ff; margin:8px 0 0; font-size:14px; }
-  .credit { position:fixed; bottom:12px; right:14px; color:#5d729a; font-size:12px; z-index:5; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #071022; color: #ffd9a0; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; overflow-x: hidden; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .moon { position: fixed; top: 40px; right: 9vw; width: 60px; height: 60px; border-radius: 50%; background: #f6f1d5; box-shadow: 0 0 46px 10px rgba(246,241,213,.5), inset -8px -6px 0 rgba(214,206,168,.6); z-index: 0; }
+  .hill { position: fixed; border-radius: 50%; z-index: 0; }
+  .hill.h1 { left: -12vw; bottom: 4vh; width: 68vw; height: 20vh; background: #dfe9fb; }
+  .hill.h2 { right: -14vw; bottom: 4vh; width: 76vw; height: 24vh; background: #cfdff6; }
+  .snowband { position: fixed; left: 0; right: 0; bottom: 0; height: 7vh; background: #eef5ff; z-index: 0; }
+  .village { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 12vh 16px 34vh; }
+  h1 { text-align: center; font-size: clamp(22px, 4.5vw, 36px); margin: 0 0 6px; color: #ffe6b3; text-shadow: 0 2px 14px rgba(255,190,60,.4); letter-spacing: 2px; }
+  .sub { text-align: center; color: #a9c1e8; margin: 0 0 40px; font-size: 14px; letter-spacing: 1px; }
+  .sub b { color: #ffd9a0; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 30px 28px; justify-content: center; align-items: flex-end; }
+  .house { position: relative; width: 240px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .25s; }
+  .house:active { transform: translateY(2px); }
+  .house svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .glow { position: absolute; left: 50%; top: 55%; width: 170px; height: 170px; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,197,66,.38) 0%, rgba(255,180,50,0) 68%); opacity: 0; transition: opacity .8s; pointer-events: none; z-index: -1; }
+  .house.lit .glow { opacity: 1; }
+  .house .w { fill: #2e2016; transition: fill .5s; }
+  .house .w1 { transition-delay: 0s; } .house .w2 { transition-delay: .3s; } .house .w3 { transition-delay: .6s; }
+  .house.lit .w { fill: #ffd987; }
+  .house .icing { fill: #fff7ec; }
+  .house .cookie { fill: #b5713f; } .house .cookie2 { fill: #9c5a2e; }
+  .house .sign text { fill: #ffe9c9; font-family: Georgia, "Times New Roman", serif; }
+  .puff { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .house.lit .puff { animation: puff 2.4s ease-out infinite; }
+  .house.lit .puff.d1 { animation-delay: 0s; } .house.lit .puff.d2 { animation-delay: .8s; } .house.lit .puff.d3 { animation-delay: 1.6s; }
+  @keyframes puff { 0% { opacity: .75; transform: translateY(0) scale(.5); } 100% { opacity: 0; transform: translateY(-44px) scale(1.4); } }
+  .hand { transform-box: fill-box; transform-origin: bottom center; transition: transform .3s; }
+  .counter { position: fixed; left: 50%; transform: translateX(-50%); bottom: 9vh; width: min(320px, 78vw); background: rgba(10,18,34,.86); border: 1px solid rgba(255,214,140,.4); border-radius: 999px; padding: 10px 18px; color: #ffd9a0; font-size: 14px; backdrop-filter: blur(6px); z-index: 5; display: flex; align-items: center; gap: 12px; }
+  .counter .track { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .counter .fill { height: 100%; width: 0%; border-radius: 999px; background: repeating-linear-gradient(45deg, #ff5f5f 0 10px, #fff6ec 10px 20px); transition: width .5s; }
+  .counter .num { min-width: 30px; text-align: right; font-weight: 700; color: #ffbe45; }
+  #mute { position: fixed; top: 14px; left: 14px; z-index: 6; background: rgba(10,18,34,.7); color: #ffd9a0; border: 1px solid rgba(255,214,140,.35); border-radius: 999px; width: 40px; height: 40px; font-size: 18px; cursor: pointer; backdrop-filter: blur(6px); }
+  #train { position: fixed; bottom: 4.2vh; left: 0; width: min(380px, 70vw); z-index: 4; opacity: 0; pointer-events: none; }
+  #train svg { width: 100%; height: auto; overflow: visible; }
+  #train .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #train .flicker { animation: flick 1.6s ease-in-out infinite; }
+  @keyframes flick { 0%,100% { opacity: .85; } 50% { opacity: .5; } }
+  .card { position: fixed; left: 50%; top: 46%; transform: translate(-50%,-50%) scale(.82); opacity: 0; transition: .55s cubic-bezier(.2,.8,.3,1.2); background: rgba(8,14,28,.92); border: 1px solid rgba(255,190,60,.55); padding: 30px 36px; border-radius: 20px; z-index: 9; text-align: center; pointer-events: none; max-width: min(420px, 86vw); box-shadow: 0 18px 60px rgba(0,0,0,.5); }
+  .card.show { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+  .card .big { font-size: 40px; margin-bottom: 6px; }
+  .card h2 { margin: 0 0 8px; color: #ffbe45; font-size: 20px; letter-spacing: 1px; }
+  .card p { margin: 4px 0; color: #e8f0ff; font-size: 14px; line-height: 1.55; }
+  .card p.dim { color: #9db3d8; font-size: 12.5px; }
+  .card button { margin-top: 14px; background: linear-gradient(180deg,#ffbe45,#f09a2b); border: none; color: #22160a; font-weight: 700; font-size: 14px; padding: 9px 26px; border-radius: 999px; cursor: pointer; letter-spacing: 1px; }
+  .credit { position: fixed; bottom: 12px; right: 14px; color: #5d729a; font-size: 12px; z-index: 5; }
+  @media (prefers-reduced-motion: reduce) { .puff, #train .wheel, #train .flicker { animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="sky"><div class="moon"></div></div>
-<div class="ground"></div>
-<div class="village">
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<div class="hill h1"></div><div class="hill h2"></div><div class="snowband"></div>
+<button id="mute" title="music on/off">🔔</button>
+
+<main class="village">
   <h1>🎄 姜饼村点灯</h1>
-  <div class="sub">Droid 和章鱼一起盖的 · 点每座房子开灯 · 全点亮有惊喜</div>
+  <p class="sub">The Gingerbread Village · <b>点房子，点亮整座村</b> · light all three, something departs</p>
   <div class="row">
-    <div class="house" data-name="面包房"><span class="glow"></span><span class="emoji">🏠</span><div class="name">面包房 Baker&#39;s</div></div>
-    <div class="house" data-name="钟楼"><span class="glow"></span><span class="emoji">⛪</span><div class="name">钟楼 Clockwork</div></div>
-    <div class="house" data-name="糖果厂"><span class="glow"></span><span class="emoji">🏭</span><div class="name">糖果厂 Toffee</div></div>
+
+    <!-- BAKERY -->
+    <div class="house" data-name="bakery">
+      <span class="glow"></span>
+      <svg viewBox="0 0 240 210" role="img" aria-label="ZHOU'S BAKERY">
+        <rect class="cookie2" x="168" y="26" width="20" height="42" rx="4"/>
+        <circle class="puff d1" cx="178" cy="18" r="7" fill="#e8eefb"/>
+        <circle class="puff d2" cx="182" cy="20" r="5" fill="#e8eefb"/>
+        <circle class="puff d3" cx="174" cy="16" r="6" fill="#e8eefb"/>
+        <path d="M28 92 L120 22 L212 92 Z" fill="#9c5a2e"/>
+        <path class="icing" d="M28 92 q13 16 26 0 q13 16 26 0 q13 16 26 0 q13 16 26 0 q13 16 26 0 q13 16 26 0 q13 16 26 0 L212 84 L28 84 Z"/>
+        <circle cx="70" cy="86" r="4.5" fill="#ff5f5f"/><circle cx="120" cy="86" r="4.5" fill="#fff"/><circle cx="170" cy="86" r="4.5" fill="#ff5f5f"/>
+        <rect class="cookie" x="44" y="92" width="152" height="98" rx="8"/>
+        <rect class="icing" x="44" y="92" width="152" height="10" rx="5"/>
+        <g>
+          <rect class="w w1" x="62" y="116" width="30" height="34" rx="4"/>
+          <rect class="w w2" x="148" y="116" width="30" height="34" rx="4"/>
+          <path d="M62 116 L92 116 L92 150" fill="none" stroke="#fff7ec" stroke-width="4" opacity=".5"/>
+        </g>
+        <path d="M104 150 h32 v40 h-32 Z M104 150 a16 16 0 0 1 32 0" fill="#7a4322"/>
+        <circle cx="128" cy="166" r="2.6" fill="#ffd987"/>
+        <rect x="138" y="128" width="10" height="18" rx="2" fill="#2e2016"/>
+        <g class="sign"><rect x="76" y="102" width="88" height="17" rx="8" fill="#5a3418" stroke="#fff7ec" stroke-width="1.5"/><text x="120" y="114" font-size="10" text-anchor="middle" letter-spacing="1">ZHOU'S BAKERY</text></g>
+        <g class="awning">
+          <path d="M40 190 h160 v-14 H40Z" fill="#c94f4f"/>
+          <path d="M52 176 h16 v14 H52Z M84 176 h16 v14 H84Z M116 176 h16 v14 h-16Z M148 176 h16 v14 h-16Z M180 176 h16 v14 h-16Z" fill="#fff6ec"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- CLOCK TOWER -->
+    <div class="house" data-name="clock">
+      <span class="glow"></span>
+      <svg viewBox="0 0 240 230" role="img" aria-label="HERMES &amp; CO. clock tower">
+        <rect class="cookie2" x="150" y="20" width="18" height="38" rx="4"/>
+        <circle class="puff d1" cx="159" cy="14" r="6" fill="#e8eefb"/>
+        <circle class="puff d2" cx="163" cy="16" r="5" fill="#e8eefb"/>
+        <circle class="puff d3" cx="156" cy="12" r="5" fill="#e8eefb"/>
+        <path d="M52 60 L120 10 L188 60 Z" fill="#9c5a2e"/>
+        <path class="icing" d="M52 60 q11 14 22 0 q11 14 22 0 q11 14 22 0 q11 14 22 0 q11 14 22 0 q11 14 22 0 L188 54 L52 54 Z"/>
+        <rect class="cookie" x="66" y="60" width="108" height="130" rx="8"/>
+        <rect class="icing" x="66" y="60" width="108" height="9" rx="4"/>
+        <circle cx="120" cy="98" r="26" fill="#fff7ec" stroke="#5a3418" stroke-width="4"/>
+        <line id="hourHand" class="hand" x1="120" y1="98" x2="120" y2="86" stroke="#5a3418" stroke-width="3.4" stroke-linecap="round"/>
+        <line id="minHand" class="hand" x1="120" y1="98" x2="120" y2="80" stroke="#c94f4f" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="120" cy="98" r="2.4" fill="#5a3418"/>
+        <rect class="w w1" x="86" y="136" width="24" height="30" rx="4"/>
+        <rect class="w w2" x="130" y="136" width="24" height="30" rx="4"/>
+        <g class="sign"><rect x="76" y="174" width="88" height="16" rx="8" fill="#5a3418" stroke="#fff7ec" stroke-width="1.5"/><text x="120" y="186" font-size="9.5" text-anchor="middle" letter-spacing="1.5">HERMES &amp; CO.</text></g>
+      </svg>
+    </div>
+
+    <!-- CANDY FACTORY -->
+    <div class="house" data-name="factory">
+      <span class="glow"></span>
+      <svg viewBox="0 0 240 210" role="img" aria-label="DROID TOFFEE WORKS">
+        <rect class="cookie2" x="42" y="24" width="20" height="46" rx="4"/>
+        <circle class="puff d1" cx="52" cy="16" r="7" fill="#e8eefb"/>
+        <circle class="puff d2" cx="48" cy="18" r="5" fill="#e8eefb"/>
+        <circle class="puff d3" cx="56" cy="14" r="6" fill="#e8eefb"/>
+        <path d="M30 88 L120 26 L210 88 Z" fill="#9c5a2e"/>
+        <path class="icing" d="M30 88 q12 15 24 0 q12 15 24 0 q12 15 24 0 q12 15 24 0 q12 15 24 0 q12 15 24 0 q12 15 24 0 L210 80 L30 80 Z"/>
+        <rect class="cookie" x="44" y="88" width="152" height="102" rx="8"/>
+        <rect class="icing" x="44" y="88" width="152" height="10" rx="5"/>
+        <rect class="w w1" x="60" y="112" width="26" height="30" rx="4"/>
+        <rect class="w w2" x="154" y="112" width="26" height="30" rx="4"/>
+        <rect class="w w3" x="107" y="112" width="26" height="30" rx="4"/>
+        <g class="lollipop">
+          <line x1="120" y1="160" x2="120" y2="182" stroke="#fff7ec" stroke-width="5"/>
+          <circle cx="120" cy="152" r="16" fill="#ff5f5f"/>
+          <path d="M120 152 a10 10 0 0 1 0 -20 a14 14 0 0 0 0 40 a16 16 0 0 1 0 -32" fill="none" stroke="#fff6ec" stroke-width="4"/>
+        </g>
+        <g class="sign"><rect x="58" y="174" width="124" height="17" rx="8" fill="#5a3418" stroke="#fff7ec" stroke-width="1.5"/><text x="120" y="186" font-size="10" text-anchor="middle" letter-spacing="1">DROID TOFFEE WORKS</text></g>
+      </svg>
+    </div>
   </div>
+</main>
+
+<div class="counter"><span>点灯</span><div class="track"><div class="fill" id="fill"></div></div><span class="num" id="num">0/3</span></div>
+
+<div id="train">
+  <svg viewBox="0 0 380 120" role="img" aria-label="Droid Express">
+    <defs>
+      <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <polygon class="flicker" points="88,74 190,52 190,96" fill="url(#cone)"/>
+    <rect x="0" y="96" width="380" height="6" rx="3" fill="rgba(255,246,236,.35)"/>
+    <rect x="18" y="56" width="66" height="42" rx="6" fill="#c94f4f"/>
+    <rect x="18" y="56" width="66" height="8" rx="4" fill="#fff6ec"/>
+    <rect x="76" y="40" width="26" height="14" rx="4" fill="#9c5a2e"/>
+    <rect x="30" y="62" width="16" height="16" rx="3" fill="#ffd987"/>
+    <g class="wheel"><circle cx="34" cy="100" r="10" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="34" y1="92" x2="34" y2="108" stroke="#5a3418" stroke-width="2"/></g>
+    <g class="wheel"><circle cx="64" cy="100" r="10" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="64" y1="92" x2="64" y2="108" stroke="#5a3418" stroke-width="2"/></g>
+    <rect x="110" y="80" width="12" height="6" fill="#5a3418"/>
+    <rect x="122" y="62" width="84" height="36" rx="7" fill="#4f8ac9"/>
+    <rect x="122" y="62" width="84" height="8" rx="4" fill="#fff6ec"/>
+    <text x="164" y="88" font-size="15" text-anchor="middle">🍬</text>
+    <g class="wheel"><circle cx="140" cy="100" r="9" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="140" y1="93" x2="140" y2="107" stroke="#5a3418" stroke-width="2"/></g>
+    <g class="wheel"><circle cx="188" cy="100" r="9" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="188" y1="93" x2="188" y2="107" stroke="#5a3418" stroke-width="2"/></g>
+    <rect x="206" y="80" width="12" height="6" fill="#5a3418"/>
+    <rect x="218" y="62" width="84" height="36" rx="7" fill="#59b075"/>
+    <rect x="218" y="62" width="84" height="8" rx="4" fill="#fff6ec"/>
+    <text x="260" y="88" font-size="15" text-anchor="middle">🎁</text>
+    <g class="wheel"><circle cx="236" cy="100" r="9" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="236" y1="93" x2="236" y2="107" stroke="#5a3418" stroke-width="2"/></g>
+    <g class="wheel"><circle cx="284" cy="100" r="9" fill="#fff6ec" stroke="#5a3418" stroke-width="3"/><line x1="284" y1="93" x2="284" y2="107" stroke="#5a3418" stroke-width="2"/></g>
+  </svg>
 </div>
-<div class="counter"><b id="n">0</b> / 3 座亮着 · <span id="hint">点房子</span></div>
-<div class="finale" id="finale"><div class="big">🚂✨</div><p>全城点亮！Droid 号列车发车，去 Stop D2 领最后一枚邮戳。</p></div>
-<div class="snow" id="snow"></div>
+
+<div class="card" id="card">
+  <div class="big">🚂✨</div>
+  <h2>全城点亮 · VILLAGE LIT</h2>
+  <p>Droid 号列车已发车 — The Droid Express has departed.</p>
+  <p class="dim">下一站 · NEXT STOP: Stop D2 · Dec 12</p>
+  <button id="replay">再点一次 · Replay</button>
+</div>
+
 <div class="credit">yezhouc66 · Guildmas 2026 · Stop O</div>
+
 <script>
 (function () {
-  var lit = 0, total = 3;
-  document.querySelectorAll('.house').forEach(function (h) {
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var houses = document.querySelectorAll('.house');
+  var fill = document.getElementById('fill'), num = document.getElementById('num');
+  var train = document.getElementById('train'), card = document.getElementById('card');
+  var litCount = 0, departed = false;
+
+  /* ---- clock hands ---- */
+  function tickClock() {
+    var d = new Date(), h = d.getHours() % 12, m = d.getMinutes();
+    document.getElementById('hourHand').style.transform = 'rotate(' + (h * 30 + m * 0.5) + 'deg)';
+    document.getElementById('minHand').style.transform = 'rotate(' + (m * 6) + 'deg)';
+  }
+  tickClock(); setInterval(tickClock, 10000);
+
+  /* ---- music box ---- */
+  var ctx = null, master = null, muted = false, musicTimer = null;
+  function note(freq, t, dur) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(muted ? 0 : 0.14, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  var M = { E: 329.63, F: 349.23, G: 392.0, C: 261.63, D: 293.66 };
+  var song = ['E','E','E','E','E','E','E','G','C','D','E','F','F','F','F','F','E','E','E','E','E','D','D','E','G','G','F','D','C'];
+  var beat = 0.30;
+  function playLoop() {
+    if (!ctx) return;
+    var t = ctx.currentTime + 0.1;
+    for (var i = 0; i < song.length; i++) note(M[song[i]] || M.E, t + i * beat, beat * 0.95);
+    musicTimer = setTimeout(playLoop, song.length * beat * 1000 + 300);
+  }
+  function ensureAudio() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
+    playLoop();
+  }
+  document.getElementById('mute').addEventListener('click', function () {
+    muted = !muted; this.textContent = muted ? '🔇' : '🔔';
+    if (master) master.gain.value = muted ? 0 : 1; if (!muted) ensureAudio();
+  });
+  function blip() {
+    if (!ctx || muted) return;
+    var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(940, t + 0.09);
+    g.gain.setValueAtTime(0.1, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.16);
+  }
+
+  /* ---- houses ---- */
+  houses.forEach(function (h) {
     h.addEventListener('click', function () {
-      var on = h.classList.toggle('lit');
-      lit = document.querySelectorAll('.house.lit').length;
-      document.getElementById('n').textContent = lit;
-      document.getElementById('hint').textContent = lit === total ? '全亮了！' : '点房子';
-      if (lit === total) document.getElementById('finale').classList.add('show');
-      else document.getElementById('finale').classList.remove('show');
+      ensureAudio();
+      if (!h.classList.contains('lit')) {
+        h.classList.add('lit'); litCount++;
+        blip();
+        fill.style.width = (litCount / 3 * 100) + '%';
+        num.textContent = litCount + '/3';
+        if (litCount === 3 && !departed) { departed = true; setTimeout(runTrain, 700); }
+      }
     });
   });
-  var snow = document.getElementById('snow'), glyphs = ['❄','❅','❆','✦'];
-  for (var i = 0; i < 34; i++) {
-    var f = document.createElement('span');
-    f.className = 'flake';
-    f.textContent = glyphs[i % glyphs.length];
-    f.style.left = Math.random() * 100 + 'vw';
-    f.style.fontSize = (8 + Math.random() * 16) + 'px';
-    f.style.animationDuration = (6 + Math.random() * 9) + 's';
-    f.style.animationDelay = (Math.random() * 9) + 's';
-    snow.appendChild(f);
+
+  /* ---- train + fireworks ---- */
+  function runTrain() {
+    var startX = -420, endX = window.innerWidth + 60, dur = RM ? 2200 : 5000, t0 = null;
+    train.style.transition = 'opacity .4s'; train.style.opacity = 1;
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      var x = startX + (endX - startX) * ease;
+      var bob = RM ? 0 : Math.sin(ts / 90) * 1.6;
+      train.style.transform = 'translateX(' + x + 'px) translateY(' + bob + 'px)';
+      if (p >= 0.72 && !frame.fw) { frame.fw = true; fireworks(); }
+      if (p < 1) requestAnimationFrame(frame);
+      else { train.style.opacity = 0; }
+    }
+    requestAnimationFrame(frame);
   }
+  function replay() {
+    houses.forEach(function (h) { h.classList.remove('lit'); });
+    litCount = 0; departed = false;
+    fill.style.width = '0%'; num.textContent = '0/3';
+    card.classList.remove('show');
+  }
+  document.getElementById('replay').addEventListener('click', replay);
+
+  /* ---- canvas: stars, snow, shooting stars, fireworks ---- */
+  var cv = document.getElementById('sky'), cx2 = cv.getContext('2d');
+  var W, H, stars = [], flakes = [], shots = [], sparks = [];
+  function resize() {
+    W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+    stars = []; flakes = [];
+    for (var i = 0; i < 90; i++) stars.push({ x: Math.random() * W, y: Math.random() * H * 0.55, r: Math.random() * 1.4 + 0.4, p: Math.random() * 6.28, s: 0.5 + Math.random() });
+    for (var j = 0; j < (RM ? 40 : 110); j++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + 0.6, v: 0.35 + Math.random() * 1.1, w: Math.random() * 6.28 });
+  }
+  resize(); window.addEventListener('resize', resize);
+  function fireworks() {
+    var colors = ['#ffd27a', '#ff6b6b', '#7ee08a', '#fff6ec'];
+    var n = RM ? 2 : 5;
+    for (var k = 0; k < n; k++) {
+      (function (k) {
+        setTimeout(function () {
+          var x = W * (0.15 + Math.random() * 0.7), y = H * (0.12 + Math.random() * 0.3), c = colors[k % colors.length];
+          for (var i = 0; i < 42; i++) {
+            var a = (Math.PI * 2 * i) / 42, sp = 1.6 + Math.random() * 2.4;
+            sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 60 + Math.random() * 20, c: c });
+          }
+          if (k === n - 1) setTimeout(function () { card.classList.add('show'); }, 700);
+        }, k * 380);
+      })(k);
+    }
+  }
+  var lastShot = 0;
+  function draw(ts) {
+    cx2.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], a = 0.35 + 0.45 * Math.abs(Math.sin(ts / 900 * s.s + s.p));
+      cx2.globalAlpha = a; cx2.fillStyle = '#dfe9fb';
+      cx2.beginPath(); cx2.arc(s.x, s.y, s.r, 0, 6.28); cx2.fill();
+    }
+    if (!RM && ts - lastShot > 7000 + Math.random() * 6000) {
+      lastShot = ts;
+      shots.push({ x: W * 0.7, y: H * 0.1, vx: -4.2, vy: 1.6, life: 40 });
+    }
+    for (var k2 = shots.length - 1; k2 >= 0; k2--) {
+      var sh = shots[k2]; sh.x += sh.vx; sh.y += sh.vy; sh.life--;
+      cx2.globalAlpha = Math.max(sh.life / 40, 0);
+      var grad = cx2.createLinearGradient(sh.x, sh.y, sh.x + 60, sh.y - 22);
+      grad.addColorStop(0, '#fff'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+      cx2.strokeStyle = grad; cx2.lineWidth = 1.6;
+      cx2.beginPath(); cx2.moveTo(sh.x, sh.y); cx2.lineTo(sh.x + 60, sh.y - 22); cx2.stroke();
+      if (sh.life <= 0) shots.splice(k2, 1);
+    }
+    cx2.globalAlpha = 0.9; cx2.fillStyle = '#e8eefb';
+    for (var f = 0; f < flakes.length; f++) {
+      var fl = flakes[f];
+      if (!RM) { fl.y += fl.v; fl.x += Math.sin(ts / 1400 + fl.w) * 0.35; if (fl.y > H) { fl.y = -4; fl.x = Math.random() * W; } }
+      cx2.beginPath(); cx2.arc(fl.x, fl.y, fl.r, 0, 6.28); cx2.fill();
+    }
+    for (var p = sparks.length - 1; p >= 0; p--) {
+      var sp = sparks[p]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.045; sp.life--;
+      cx2.globalAlpha = Math.max(sp.life / 70, 0); cx2.fillStyle = sp.c;
+      cx2.beginPath(); cx2.arc(sp.x, sp.y, 1.8, 0, 6.28); cx2.fill();
+      if (sp.life <= 0) sparks.splice(p, 1);
+    }
+    cx2.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 </body>
