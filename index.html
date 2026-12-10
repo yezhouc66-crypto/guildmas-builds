@@ -262,6 +262,7 @@
   function runTrain() {
     var startX = -420, endX = window.innerWidth + 60, dur = RM ? 2200 : 5000, t0 = null;
     train.style.transition = 'opacity .4s'; train.style.opacity = 1;
+    setTimeout(fireworks, dur * 0.72); /* setTimeout, not rAF: fires even in background tabs */
     function frame(ts) {
       if (!t0) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1);
@@ -269,7 +270,6 @@
       var x = startX + (endX - startX) * ease;
       var bob = RM ? 0 : Math.sin(ts / 90) * 1.6;
       train.style.transform = 'translateX(' + x + 'px) translateY(' + bob + 'px)';
-      if (p >= 0.72 && !frame.fw) { frame.fw = true; fireworks(); }
       if (p < 1) requestAnimationFrame(frame);
       else { train.style.opacity = 0; }
     }
